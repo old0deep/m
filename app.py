@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-@deep_cpm Account COPY - Flask Web Panel (Render / Gunicorn compatible)
+@deep_cpm Account COPY - Single-file Flask Web Panel (Frutiger Aero Circular Loader Edition)
 Start Command: gunicorn --workers 1 --threads 8 --timeout 120 --bind 0.0.0.0:$PORT app:app
 """
 
@@ -22,7 +22,7 @@ import io
 
 import requests
 import urllib3
-from flask import Flask, request, jsonify, Response, render_template
+from flask import Flask, request, jsonify, Response, render_template_string
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
@@ -1032,10 +1032,978 @@ def cpm1_save_car_status(auth, fuid, car_entries):
 _clone_client = CloneClient()
 
 # ═══════════════════════════════════════════════════════════
+# SINGLE-FILE FRUTIGER AERO TEMPLATE (HTML + CSS + JS)
+# ═══════════════════════════════════════════════════════════
+
+INDEX_HTML = r"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>@deep_cpm Account COPY</title>
+  <style>
+    :root {
+      --sky-top: #7dd3fc;
+      --aqua-mid: #2dd4bf;
+      --lime-glow: #a3e635;
+      --glass: rgba(255, 255, 255, 0.52);
+      --glass-strong: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --text: #083344;
+      --muted: #155e75;
+      --ok: #10b981;
+      --err: #ef4444;
+      --shadow: 0 22px 60px rgba(8, 70, 108, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    input, pre {
+      user-select: text;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: none;
+      color: var(--text);
+      font-family: "Segoe UI", ui-sans-serif, system-ui, -apple-system, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.92) 0%, transparent 38%),
+        radial-gradient(circle at 86% 22%, rgba(163, 230, 53, 0.52) 0%, transparent 42%),
+        radial-gradient(circle at 50% 105%, rgba(14, 165, 233, 0.65) 0%, transparent 55%),
+        linear-gradient(155deg, #bae6fd 0%, #5eead4 52%, #38bdf8 100%);
+    }
+
+    #bubbleCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .aurora-orb {
+      position: fixed;
+      border-radius: 999px;
+      filter: blur(28px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.65;
+      animation: orbFloat 12s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 280px;
+      height: 280px;
+      top: -60px;
+      left: -50px;
+      background: radial-gradient(circle, rgba(255,255,255,0.95), rgba(56,189,248,0.25));
+    }
+
+    .orb-2 {
+      width: 320px;
+      height: 320px;
+      bottom: -90px;
+      right: -70px;
+      background: radial-gradient(circle, rgba(163,230,53,0.75), rgba(20,184,166,0.2));
+      animation-delay: -5s;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, -18px) scale(1.08); }
+    }
+
+    .viewport-lock {
+      position: relative;
+      z-index: 1;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+
+    .panel {
+      position: relative;
+      width: 100%;
+      max-width: 448px;
+      background: var(--glass);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 46%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.04) 100%);
+      border-radius: 26px 26px 65% 65% / 26px 26px 32px 32px;
+      pointer-events: none;
+    }
+
+    .panel-header, .step-form, .job-view, .error-banner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pulse-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #34d399 65%, #059669);
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.9);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .step-indicator {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      padding: 5px 10px;
+      border-radius: 999px;
+      box-shadow: inset 0 1px 0 #fff;
+    }
+
+    .step-form, .job-view {
+      display: none;
+    }
+
+    .step-form.active, .job-view.active {
+      display: block;
+      animation: panelPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes panelPop {
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .field-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 15px;
+      border-radius: 15px;
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      background: var(--glass-strong);
+      color: var(--text);
+      font-size: 16px;
+      outline: none;
+      margin-bottom: 14px;
+      box-shadow: inset 0 2px 6px rgba(14, 116, 144, 0.12), 0 4px 12px rgba(255, 255, 255, 0.45);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .field-input:focus {
+      border-color: #0284c7;
+      transform: translateY(-1px);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.28), inset 0 2px 6px rgba(14, 116, 144, 0.12);
+    }
+
+    .summary-chip {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 999px;
+      padding: 8px 14px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 #fff;
+    }
+
+    .stepper-row {
+      display: grid;
+      grid-template-columns: 54px 1fr 54px;
+      gap: 8px;
+      align-items: start;
+    }
+
+    .count-input {
+      text-align: center;
+      font-weight: 800;
+      -moz-appearance: textfield;
+    }
+
+    .count-input::-webkit-outer-spin-button,
+    .count-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    .aero-btn {
+      position: relative;
+      overflow: hidden;
+      height: 46px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .aero-btn::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 10%;
+      right: 10%;
+      height: 46%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.08) 100%);
+      pointer-events: none;
+    }
+
+    .aero-btn:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.015);
+      filter: brightness(1.05);
+    }
+
+    .aero-btn:active:not(:disabled) {
+      transform: translateY(1px) scale(0.96);
+    }
+
+    .btn-primary {
+      width: 100%;
+      color: #ffffff;
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 58%, #0369a1 100%);
+      box-shadow: 0 10px 22px rgba(2, 132, 199, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+
+    .btn-ghost {
+      flex: 1;
+      color: var(--text);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(224, 242, 254, 0.72) 100%);
+      box-shadow: 0 6px 16px rgba(14, 116, 144, 0.16), inset 0 1px 0 #fff;
+    }
+
+    .btn-step {
+      width: 54px;
+      color: var(--text);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(186, 230, 253, 0.78) 100%);
+      font-size: 22px;
+      box-shadow: 0 6px 16px rgba(14, 116, 144, 0.18), inset 0 1px 0 #fff;
+    }
+
+    .btn-download {
+      flex: 1;
+      color: #042f2e;
+      background: linear-gradient(180deg, #bef264 0%, #34d399 58%, #059669 100%);
+      box-shadow: 0 10px 22px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .btn-copy {
+      width: 100%;
+      color: #ffffff;
+      background: linear-gradient(180deg, #2dd4bf 0%, #0d9488 60%, #0f766e 100%);
+      box-shadow: 0 10px 22px rgba(13, 148, 136, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      margin-bottom: 8px;
+    }
+
+    .aero-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       CIRCULAR PROGRESS LOADER (FRUTIGER AERO - INSPIRED BY ID-1E3E-7-IMAGE.JPG)
+       ═══════════════════════════════════════════════════════════ */
+    .loader-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 14px 0 20px 0;
+    }
+
+    .circle-progress-wrapper {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(224, 242, 254, 0.5) 75%, transparent 100%);
+      box-shadow: 0 14px 35px rgba(14, 116, 144, 0.16), inset 0 2px 5px rgba(255, 255, 255, 0.95);
+    }
+
+    .circle-progress-wrapper svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .circle-bg {
+      fill: none;
+      stroke: rgba(186, 230, 253, 0.45);
+      stroke-width: 5;
+    }
+
+    .circle-fill {
+      fill: none;
+      stroke: url(#progressGradient);
+      stroke-width: 7;
+      stroke-linecap: round;
+      stroke-dasharray: 565.48; /* 2 * PI * 90 */
+      stroke-dashoffset: 565.48;
+      transition: stroke-dashoffset 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .circle-inner-glass {
+      position: absolute;
+      width: 172px;
+      height: 172px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(224, 242, 254, 0.4) 60%, rgba(56, 189, 248, 0.1) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: inset 0 4px 12px rgba(255, 255, 255, 0.95), 0 8px 24px rgba(14, 116, 144, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .circle-inner-glass::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 48%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.05) 100%);
+      border-radius: 50% 50% 50% 50% / 10% 10% 80% 80%;
+      pointer-events: none;
+    }
+
+    .pct-display-box {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      font-family: "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+      color: #083344;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+      z-index: 2;
+    }
+
+    .pct-symbol {
+      font-size: 26px;
+      font-weight: 800;
+      margin-right: 4px;
+      opacity: 0.95;
+    }
+
+    .pct-number {
+      font-size: 68px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .loader-status-text {
+      margin-top: 18px;
+      font-size: 20px;
+      font-weight: 800;
+      color: #083344;
+      text-align: center;
+      letter-spacing: -0.01em;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .loader-sub-text {
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .output-box {
+      margin: 14px 0 12px;
+      padding: 13px 15px;
+      height: 132px;
+      overflow: auto;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--text);
+      box-shadow: inset 0 2px 8px rgba(14, 116, 144, 0.12);
+    }
+
+    .error-banner {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(239, 68, 68, 0.55);
+      background: rgba(254, 226, 226, 0.85);
+      color: #991b1b;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora-orb orb-1" aria-hidden="true"></div>
+  <div class="aurora-orb orb-2" aria-hidden="true"></div>
+  <canvas id="bubbleCanvas" aria-hidden="true"></canvas>
+
+  <main class="viewport-lock">
+    <section class="panel" aria-label="@deep_cpm Account COPY">
+      <header class="panel-header">
+        <div class="brand-row">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <h1 class="brand-title">@deep_cpm Account COPY</h1>
+        </div>
+        <div class="step-indicator" id="stepIndicator">STEP 1 / 3</div>
+      </header>
+
+      <!-- Step 1: Email -->
+      <form class="step-form active" id="emailStep" autocomplete="off">
+        <label class="field-label" for="emailInput">Source Account Email</label>
+        <input
+          id="emailInput"
+          class="field-input"
+          type="email"
+          inputmode="email"
+          placeholder="name@example.com"
+          required
+          autofocus
+        >
+        <button type="submit" class="aero-btn btn-primary">Continue</button>
+      </form>
+
+      <!-- Step 2: Password -->
+      <form class="step-form" id="passwordStep" autocomplete="off">
+        <div class="summary-chip" id="emailPreview"></div>
+        <label class="field-label" for="passwordInput">Source Account Password</label>
+        <input
+          id="passwordInput"
+          class="field-input"
+          type="password"
+          placeholder="Enter password"
+          required
+        >
+        <div class="btn-row">
+          <button type="button" class="aero-btn btn-ghost" id="backToEmailBtn">Back</button>
+          <button type="submit" class="aero-btn btn-primary" style="flex:1;width:auto;">Next</button>
+        </div>
+      </form>
+
+      <!-- Step 3: Quantity (1 - 20) -->
+      <form class="step-form" id="countStep">
+        <div class="summary-chip" id="credPreview"></div>
+        <label class="field-label" for="countInput">How many copies do you want? (1 - 20)</label>
+        <div class="stepper-row">
+          <button type="button" class="aero-btn btn-step" id="decBtn" aria-label="Decrease">−</button>
+          <input
+            id="countInput"
+            class="field-input count-input"
+            type="number"
+            min="1"
+            max="20"
+            value="1"
+            required
+          >
+          <button type="button" class="aero-btn btn-step" id="incBtn" aria-label="Increase">+</button>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="aero-btn btn-ghost" id="backToPassBtn">Back</button>
+          <button type="submit" class="aero-btn btn-primary" id="startBtn" style="flex:1;width:auto;">Start Copy</button>
+        </div>
+      </form>
+
+      <!-- Step 4: Progress, Copy & TXT Download (Circular layout as requested) -->
+      <section class="job-view" id="jobView" aria-live="polite">
+        <div class="loader-container">
+          <div class="circle-progress-wrapper">
+            <svg viewBox="0 0 200 200">
+              <defs>
+                <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="60%" stop-color="#2dd4bf" />
+                  <stop offset="100%" stop-color="#a3e635" />
+                </linearGradient>
+              </defs>
+              <circle class="circle-bg" cx="100" cy="100" r="90" />
+              <circle class="circle-fill" id="progressCircle" cx="100" cy="100" r="90" />
+            </svg>
+            <div class="circle-inner-glass">
+              <div class="pct-display-box">
+                <span class="pct-symbol">%</span>
+                <span class="pct-number" id="pctText">0</span>
+              </div>
+            </div>
+          </div>
+          <div class="loader-status-text" id="statusText">Hesaplar Kopyalanıyor...</div>
+          <div class="loader-sub-text" id="subText">Kopyalanan: 0 / 1 Hesap</div>
+        </div>
+
+        <pre class="output-box" id="accountsBox"></pre>
+        
+        <button type="button" class="aero-btn btn-copy" id="copyAccountsBtn">Kopyala</button>
+        <div class="btn-row">
+          <a id="downloadLink" class="aero-btn btn-download hidden" href="#">Download .TXT</a>
+          <button type="button" class="aero-btn btn-ghost" id="resetBtn">New Job</button>
+        </div>
+      </section>
+
+      <div class="error-banner hidden" id="errorBanner" role="alert"></div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const MIN_COUNT = 1;
+      const MAX_COUNT = 20;
+
+      // Ambient & click-burst Frutiger Aero bubbles
+      const canvas = document.getElementById("bubbleCanvas");
+      const ctx = canvas.getContext("2d");
+      let ambientBubbles = [];
+      let burstBubbles = [];
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createAmbientBubble(randomY = false) {
+        const r = 10 + Math.random() * 34;
+        return {
+          x: Math.random() * window.innerWidth,
+          y: randomY ? Math.random() * window.innerHeight : window.innerHeight + r + 10,
+          r,
+          vy: 0.45 + Math.random() * 1.15,
+          drift: (Math.random() - 0.5) * 0.65,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.25 + Math.random() * 0.38,
+          hue: Math.random() > 0.72 ? "163, 230, 53" : "255, 255, 255",
+        };
+      }
+
+      function initBubbles() {
+        resizeCanvas();
+        const count = Math.min(42, Math.max(18, Math.floor(window.innerWidth / 34)));
+        ambientBubbles = Array.from({ length: count }, () => createAmbientBubble(true));
+      }
+
+      function spawnBubbleBurst(x, y, amount = 14) {
+        for (let i = 0; i < amount; i++) {
+          const angle = (Math.PI * 2 * i) / amount + (Math.random() - 0.5) * 0.45;
+          const speed = 1.6 + Math.random() * 4.8;
+          burstBubbles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.4,
+            r: 4 + Math.random() * 11,
+            life: 1,
+            decay: 0.02 + Math.random() * 0.022,
+            hue: Math.random() > 0.65 ? "125, 211, 252" : "163, 230, 53",
+          });
+        }
+      }
+
+      function drawBubble(x, y, r, alpha, rgb) {
+        const grad = ctx.createRadialGradient(x - r * 0.32, y - r * 0.32, r * 0.08, x, y, r);
+        grad.addColorStop(0, `rgba(255, 255, 255, ${Math.min(0.95, alpha * 1.35)})`);
+        grad.addColorStop(0.55, `rgba(${rgb}, ${alpha * 0.35})`);
+        grad.addColorStop(1, `rgba(56, 189, 248, ${alpha * 0.72})`);
+
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.lineWidth = 1.25;
+        ctx.strokeStyle = `rgba(255, 255, 255, ${Math.min(0.95, alpha * 1.4)})`;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.ellipse(x - r * 0.34, y - r * 0.34, r * 0.28, r * 0.14, -0.65, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(0.9, alpha * 1.5)})`;
+        ctx.fill();
+      }
+
+      function tickBubbles() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        for (let i = 0; i < ambientBubbles.length; i++) {
+          const b = ambientBubbles[i];
+          b.phase += 0.02;
+          b.y -= b.vy;
+          b.x += b.drift + Math.sin(b.phase) * 0.35;
+          drawBubble(b.x, b.y, b.r, b.alpha, b.hue);
+          if (b.y + b.r < -20) {
+            ambientBubbles[i] = createAmbientBubble(false);
+          }
+        }
+
+        for (let i = burstBubbles.length - 1; i >= 0; i--) {
+          const p = burstBubbles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy -= 0.04;
+          p.vx *= 0.96;
+          p.r *= 1.015;
+          p.life -= p.decay;
+          if (p.life <= 0) {
+            burstBubbles.splice(i, 1);
+            continue;
+          }
+          drawBubble(p.x, p.y, p.r, p.life * 0.85, p.hue);
+        }
+
+        requestAnimationFrame(tickBubbles);
+      }
+
+      window.addEventListener("resize", resizeCanvas);
+      initBubbles();
+      tickBubbles();
+
+      document.addEventListener("pointerdown", (e) => {
+        const isBtn = e.target.closest("button, a");
+        spawnBubbleBurst(e.clientX, e.clientY, isBtn ? 18 : 7);
+      });
+
+      // Block pinch-zoom and gesture zoom
+      document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
+      document.addEventListener("gesturechange", (e) => e.preventDefault(), { passive: false });
+      document.addEventListener("gestureend", (e) => e.preventDefault(), { passive: false });
+
+      let lastTouchEnd = 0;
+      document.addEventListener("touchend", (e) => {
+        const now = Date.now();
+        if (now - lastTouchEnd <= 300) {
+          e.preventDefault();
+        }
+        lastTouchEnd = now;
+      }, { passive: false });
+
+      document.addEventListener("wheel", (e) => {
+        if (e.ctrlKey) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      const state = {
+        email: "",
+        password: "",
+        count: 1,
+        pollTimer: null,
+      };
+
+      const stepIndicator = document.getElementById("stepIndicator");
+      const emailStep = document.getElementById("emailStep");
+      const passwordStep = document.getElementById("passwordStep");
+      const countStep = document.getElementById("countStep");
+      const jobView = document.getElementById("jobView");
+
+      const emailInput = document.getElementById("emailInput");
+      const passwordInput = document.getElementById("passwordInput");
+      const countInput = document.getElementById("countInput");
+
+      const emailPreview = document.getElementById("emailPreview");
+      const credPreview = document.getElementById("credPreview");
+
+      const backToEmailBtn = document.getElementById("backToEmailBtn");
+      const backToPassBtn = document.getElementById("backToPassBtn");
+      const decBtn = document.getElementById("decBtn");
+      const incBtn = document.getElementById("incBtn");
+      const startBtn = document.getElementById("startBtn");
+      const copyAccountsBtn = document.getElementById("copyAccountsBtn");
+      const resetBtn = document.getElementById("resetBtn");
+
+      const statusText = document.getElementById("statusText");
+      const subText = document.getElementById("subText");
+      const pctText = document.getElementById("pctText");
+      const progressCircle = document.getElementById("progressCircle");
+      const accountsBox = document.getElementById("accountsBox");
+      const downloadLink = document.getElementById("downloadLink");
+      const errorBanner = document.getElementById("errorBanner");
+
+      function updateCircleProgress(pct) {
+        pct = Math.min(100, Math.max(0, pct));
+        pctText.textContent = pct;
+        const radius = 90;
+        const circumference = 2 * Math.PI * radius; // ~565.48
+        const offset = circumference - (pct / 100) * circumference;
+        progressCircle.style.strokeDashoffset = offset;
+      }
+
+      function showError(msg) {
+        errorBanner.textContent = msg;
+        errorBanner.classList.remove("hidden");
+      }
+
+      function clearError() {
+        errorBanner.textContent = "";
+        errorBanner.classList.add("hidden");
+      }
+
+      function setStep(step) {
+        clearError();
+        emailStep.classList.toggle("active", step === 1);
+        passwordStep.classList.toggle("active", step === 2);
+        countStep.classList.toggle("active", step === 3);
+        jobView.classList.toggle("active", step === 4);
+
+        if (step === 1) {
+          stepIndicator.textContent = "STEP 1 / 3";
+          emailInput.focus();
+        } else if (step === 2) {
+          stepIndicator.textContent = "STEP 2 / 3";
+          emailPreview.textContent = `Account: ${state.email}`;
+          passwordInput.focus();
+        } else if (step === 3) {
+          stepIndicator.textContent = "STEP 3 / 3";
+          credPreview.textContent = `${state.email} • Password set`;
+          countInput.focus();
+        } else {
+          stepIndicator.textContent = "RUNNING";
+        }
+      }
+
+      function clampCount(val) {
+        const n = Number.parseInt(val, 10);
+        if (Number.isNaN(n)) return MIN_COUNT;
+        return Math.min(MAX_COUNT, Math.max(MIN_COUNT, n));
+      }
+
+      emailStep.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = emailInput.value.trim();
+        if (!val) {
+          showError("Please enter a valid email address.");
+          return;
+        }
+        state.email = val;
+        setStep(2);
+      });
+
+      passwordStep.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = passwordInput.value;
+        if (!val) {
+          showError("Please enter the account password.");
+          return;
+        }
+        state.password = val;
+        setStep(3);
+      });
+
+      backToEmailBtn.addEventListener("click", () => setStep(1));
+      backToPassBtn.addEventListener("click", () => setStep(2));
+
+      decBtn.addEventListener("click", () => {
+        countInput.value = String(clampCount(Number(countInput.value || 1) - 1));
+      });
+
+      incBtn.addEventListener("click", () => {
+        countInput.value = String(clampCount(Number(countInput.value || 1) + 1));
+      });
+
+      countInput.addEventListener("change", () => {
+        countInput.value = String(clampCount(countInput.value));
+      });
+
+      countStep.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearInterval(state.pollTimer);
+        state.count = clampCount(countInput.value);
+        countInput.value = String(state.count);
+
+        startBtn.disabled = true;
+        downloadLink.classList.add("hidden");
+        accountsBox.textContent = "";
+        updateCircleProgress(0);
+        statusText.textContent = "Hesaplar Kopyalanıyor...";
+        subText.textContent = `Kopyalanan: 0 / ${state.count} Hesap`;
+        setStep(4);
+
+        try {
+          const res = await fetch("/api/clone/start", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email: state.email,
+              password: state.password,
+              count: state.count,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.job_id) {
+            startBtn.disabled = false;
+            stepIndicator.textContent = "ERROR";
+            showError(data.error || "Failed to start copy job.");
+            return;
+          }
+          state.pollTimer = setInterval(() => pollJob(data.job_id), 1200);
+          pollJob(data.job_id);
+        } catch (err) {
+          startBtn.disabled = false;
+          stepIndicator.textContent = "ERROR";
+          showError(`Network error: ${err}`);
+        }
+      });
+
+      async function pollJob(jobId) {
+        try {
+          const res = await fetch(`/api/clone/status/${jobId}`);
+          if (!res.ok) return;
+          const job = await res.json();
+
+          const total = job.total || 1;
+          const done = job.done || 0;
+          const pct = Math.min(100, Math.round((done / total) * 100));
+          updateCircleProgress(pct);
+
+          if (Array.isArray(job.accounts) && job.accounts.length > 0) {
+            accountsBox.textContent = job.accounts.map((a) => `${a.email}:${a.password}`).join("\n");
+          }
+
+          if (job.status === "running") {
+            statusText.textContent = "Hesaplar Kopyalanıyor...";
+            subText.textContent = `Kopyalanan: ${job.success} / ${total} Hesap`;
+          } else if (job.status === "completed") {
+            clearInterval(state.pollTimer);
+            startBtn.disabled = false;
+            stepIndicator.textContent = "DONE";
+            updateCircleProgress(100);
+            statusText.textContent = "Kopyalama Tamamlandı!";
+            subText.textContent = `Başarılı: ${job.success} / ${total} Hesap`;
+            if (job.success > 0) {
+              downloadLink.href = `/api/clone/download/${jobId}`;
+              downloadLink.classList.remove("hidden");
+            }
+          } else if (job.status === "failed") {
+            clearInterval(state.pollTimer);
+            startBtn.disabled = false;
+            stepIndicator.textContent = "FAILED";
+            statusText.textContent = "Kopyalama Başarısız.";
+            subText.textContent = "Hata oluştu.";
+            showError(job.error || "Bilinmeyen hata.");
+          }
+        } catch (_) {}
+      }
+
+      copyAccountsBtn.addEventListener("click", async () => {
+        const text = accountsBox.textContent || "";
+        if (!text.trim()) return;
+        try {
+          await navigator.clipboard.writeText(text);
+          copyAccountsBtn.textContent = "Kopyalandı ✔";
+          setTimeout(() => { copyAccountsBtn.textContent = "Kopyala"; }, 1400);
+        } catch (_) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          copyAccountsBtn.textContent = "Kopyalandı ✔";
+          setTimeout(() => { copyAccountsBtn.textContent = "Kopyala"; }, 1400);
+        }
+      });
+
+      resetBtn.addEventListener("click", () => {
+        clearInterval(state.pollTimer);
+        startBtn.disabled = false;
+        passwordInput.value = "";
+        countInput.value = "1";
+        downloadLink.classList.add("hidden");
+        setStep(1);
+      });
+    })();
+  </script>
+</body>
+</html>
+"""
+
+# ═══════════════════════════════════════════════════════════
 # FLASK APP & BACKGROUND JOBS
 # ═══════════════════════════════════════════════════════════
 
-app = Flask(__name__, template_folder="templates", static_folder="static")
+app = Flask(__name__)
 JOBS = {}
 JOBS_LOCK = threading.Lock()
 
@@ -1104,7 +2072,7 @@ def _run_clone_job(job_id, src_email, src_pass, count):
 
 @app.route("/")
 def index():
-    return render_template("index.html")
+    return render_template_string(INDEX_HTML)
 
 @app.route("/healthz")
 def healthz():
