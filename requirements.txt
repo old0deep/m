@@ -1,0 +1,7 @@
+flask>=3.0.0
+gunicorn>=22.0.0
+pycryptodome>=3.20.0
+brotli>=1.1.0
+requests>=2.31.0
+urllib3>=2.2.0
+certifi>=2.2024.0
